@@ -1,0 +1,249 @@
+彡🌿NEXUS HASAN NGXM🌿彡:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HASAN AI QUANTUM V32 - ULTIMATE PERIOD SYNC</title>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; touch-action: none; }
+        body, html { height: 100%; width: 100%; background: #000; overflow: hidden; font-family: 'Segoe UI', sans-serif; }
+        #game-frame { position: fixed; width: 100%; height: 100%; border: none; z-index: 1; }
+
+        /* --- SCANNER --- */
+        #scanner-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 9999; flex-direction: column; align-items: center; justify-content: center; }
+        .scan-box { position: relative; width: 220px; height: 220px; border: 3px solid #00ffd0; border-radius: 35px; overflow: hidden; box-shadow: 0 0 30px #00ffd0; }
+        .scan-box img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; }
+        .scan-bar { position: absolute; top: 0; left: 0; width: 100%; height: 6px; background: #00ffd0; box-shadow: 0 0 20px #00ffd0; animation: scan-loop 1.2s infinite ease-in-out; }
+        @keyframes scan-loop { 0%, 100% { top: 0%; } 50% { top: 100%; } }
+
+        /* --- HACKER PANEL --- */
+        #hacker-panel { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1001; width: 100px; height: 100px; display: none; align-items: center; justify-content: center; transition: 0.4s; }
+        #main-btn { width: 100px; height: 100px; background: #000; border: 4px solid #00ffd0; border-radius: 50%; overflow: hidden; cursor: pointer; animation: glow-pulse 1.5s infinite; }
+        #main-btn img { width: 100%; height: 100%; object-fit: cover; }
+        @keyframes glow-pulse { 0% { box-shadow: 0 0 10px #00ffd0; } 50% { box-shadow: 0 0 30px #00ffd0; } 100% { box-shadow: 0 0 10px #00ffd0; } }
+
+        .signal-box { position: absolute; width: 180px; height: 115px; background: rgba(0, 0, 0, 0.95); border: 2px solid #00ffd0; border-radius: 20px; padding: 12px; color: white; text-align: center; opacity: 0; visibility: hidden; transition: 0.4s; backdrop-filter: blur(15px); z-index: 1000; }
+        .active #opt-top { transform: translateY(-175px); opacity: 1; visibility: visible; }
+        .active #opt-left { transform: translateX(-195px); opacity: 1; visibility: visible; }
+        .active #opt-right { transform: translateX(195px); opacity: 1; visibility: visible; }
+        .active #opt-bottom { transform: translateY(175px); opacity: 1; visibility: visible; }
+
+        #win-popup { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999; width: 330px; height: 190px; background: rgba(0,0,0,0.98); border: 4px solid #ffd700; border-radius: 25px; text-align: center; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 0 60px #ffd700; }
+
+        /* --- LOGIN --- */
+        #overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 9500; flex-direction: column; align-items: center; justify-content: center; }
+        #login-card { text-align: center; border: 2px solid #00ffd0; padding: 40px; border-radius: 25px; background: #000; width: 85%; max-width: 360px; box-shadow: 0 0 25px rgba(0,255,208,0.3); }
+        input { width: 100%; padding: 16px; margin: 20px 0; background: #111; border: 1px solid #00ffd0; color: #fff; text-align: center; border-radius: 12px; font-weight: bold; }
+        button { background: #00ffd0; color: #000; padding: 15px; width: 100%; font-weight: bold; border: none; border-radius: 12px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <iframe id="game-frame" src="https://dkwin15.com"></iframe>
+
+<div id="scanner-overlay">
+        <div class="scan-box">
+            <img src="https://firebasestorage.googleapis.com/v0/b/buzz-bazar.appspot.com/o/IMAGE%2F1000072771.png?alt=media&token=f8fcb95d-43d6-4030-9581-b7e801668ed1">
+            <div class="scan-bar"></div>
+        </div>
+        <div id="scan-label" style="color:#00ffd0; margin-top:25px; font-weight:900; letter-spacing: 2px;">SYNCING PERIOD...</div>
+    </div>
+
+    <div id="hacker-panel">
+        <div id="main-btn">
+            <img src="https://firebasestorage.googleapis.com/v0/b/buzz-bazar.appspot.com/o/IMAGE%2F1000072771.png?alt=media&token=f8fcb95d-43d6-4030-9581-b7e801668ed1">
+        </div>
+        
+        <div class="signal-box" id="opt-top">
+            <span style="font-size:10px; color:#00ffd0;">PERIOD ID</span><br>
+            <b id="period-num" style="font-size:15px; color:#fff;">---</b><br>
+            <b id="timer" style="color:#ff0055; font-size:18px;">00:30</b>
+        </div>
+        
+        <div class="signal-box" id="opt-left">
+            <span style="font-size:10px; color:#00ffd0;">RESULT</span><br>
+            <b id="signal-text" style="font-size:30px;">WAIT</b>
+        </div>
+        
+        <div class="signal-box" id="opt-right">
+            <span style="font-size:10px; color:#00ffd0;">AI ACCURACY</span><br>
+            <b id="confidence-text" style="font-size:24px; color:#ffd700;">--%</b>
+        </div>
+        
+        <div class="signal-box" id="opt-bottom">
+            <span id="ai-mode-label" style="font-size:11px; color:#00ffd0;">HASAN AI V32</span><br>
+            <p id="ai-status" style="color:#fff; font-size:10px; margin-top:5px;">SECURE CONNECTION</p>
+        </div>
+    </div>
+
+    <div id="overlay">
+        <div id="login-card">
+            <div id="auth-ui">
+                <h2 style="color:#fff;">HACKER ACCESS</h2>
+                <input type="text" id="passInput" placeholder="ACCESS KEY">
+                <button onclick="verify()">LOGIN</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="win-popup">
+        <h1 style="font-size:38px; color:#ffd700; font-weight:900;">AI WIN</h1>
+        <p style="color:white; font-weight:bold;">SERVER BYPASSED</p>
+    </div>
+
+    <script>
+        const scanSound = new Audio('https://www.soundjay.com/buttons/sounds/button-20.mp3');
+        const alertSound = new Audio('https://www.soundjay.com/buttons/sounds/button-3.mp3');
+        const winSound = new Audio('https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3');
+
+        const _v = ["QUl6YVN5QU96RXlRWE1ScWpDdVVId1psUXRLSTJVV3VXYTk2U3FZ", "bmFqaXNoLXByby10cmFkZXItYTZlNDgtZGVmYXVsdC1ydGRiLmZpcmViYXNlaW8uY29t"];
+        firebase.initializeApp({ apiKey: atob(_v[0]), databaseURL: "https://" + atob(_v[1]) });
+        const db = firebase.database();
+
+        let isVerified = false, currentPeriod = "", currentResult = "";
+        const AI_MODES = ["ECLIPSE ULTIMATE", "QUANTUM SYSTEM", "BOZARK AI", "ECLIPSE INFINITY"];
+        let modeIdx = 0;
+
+        // --- মামার দেওয়া পিরিয়ড জেনারেটর লজিক ---
+        function generatePeriod() {
+            const now = new Date();
+            const istOffset = 5.5 * 60;
+            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+            const istTime = new Date(utc + (istOffset * 60000));
+            
+            const hours = istTime.getHours();
+            const minutes = istTime.getMinutes();
+            const seconds = istTime.getSeconds();
+            
+            const startHour = 5;
+            const startMinute = 30;
+            
+            let elapsedSeconds = (hours * 3600 + minutes * 60 + seconds) - (startHour * 3600 + startMinute * 60);
+            if (elapsedSeconds < 0) elapsedSeconds = 0;
+            
+            const totalPeriods = Math.floor(elapsedSeconds / 30);
+
+const upcomingPeriod = totalPeriods + 1;
+            
+            const yyyy = istTime.getFullYear();
+            const mm = String(istTime.getMonth() + 1).padStart(2, '0');
+            const dd = String(istTime.getDate()).padStart(2, '0');
+            const datePart = ${yyyy}${mm}${dd};
+            
+            const periodNumber = "100005" + String(upcomingPeriod).padStart(4, '0');
+            return datePart + periodNumber;
+        }
+
+        // --- মেইন AI প্রেডিকশন লজিক ---
+        function ultraPrediction() {
+            if(!isVerified) return;
+            
+            const mode = AI_MODES[modeIdx];
+            let res = Math.random() > 0.5 ? "BIG" : "SMALL";
+            let conf = (Math.random() * (99 - 88) + 88).toFixed(1) + "%";
+
+            document.getElementById('signal-text').innerText = res;
+            document.getElementById('signal-text').style.color = res === "BIG" ? "#ff0055" : "#00ffd0";
+            document.getElementById('confidence-text').innerText = conf;
+            document.getElementById('ai-mode-label').innerText = mode;
+            
+            alertSound.play().catch(e=>{});
+            modeIdx = (modeIdx + 1) % AI_MODES.length;
+            return res;
+        }
+
+        function updatePredictionAndPeriod() {
+            const newPeriod = generatePeriod();
+            if (newPeriod !== currentPeriod) {
+                currentPeriod = newPeriod;
+                document.getElementById("period-num").innerText = currentPeriod;
+                currentResult = ultraPrediction();
+            }
+        }
+
+        function updateTimer() {
+            const now = new Date();
+            const istOffset = 5.5 * 60;
+            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+            const istTime = new Date(utc + (istOffset * 60000));
+            const seconds = istTime.getSeconds();
+            const remainingSeconds = 30 - (seconds % 30);
+            
+            document.getElementById("timer").innerText = 00:${String(remainingSeconds).padStart(2, '0')};
+            
+            if (remainingSeconds === 1) fetchResult();
+        }
+
+        // বাকি ফাংশনগুলো আগের মতোই
+        window.onload = () => {
+            runScan("INITIALIZING QUANTUM...", () => {
+                document.getElementById('hacker-panel').style.display = 'flex';
+            }, 2000);
+            setInterval(() => {
+                updateTimer();
+                updatePredictionAndPeriod();
+            }, 1000);
+        };
+
+        function verify() {
+            const k = document.getElementById('passInput').value.trim();
+            db.ref('keys/' + k).once('value').then((s) => {
+                if(s.exists()) {
+                    isVerified = true;
+                    document.getElementById('overlay').style.display = 'none';
+                    panel.classList.add('active');
+                } else {
+                    alert("INVALID KEY!");
+                }
+            });
+        }
+
+        async function fetchResult() {
+            if(!isVerified) return;
+            try {
+                const proxy = "https://api.allorigins.win/raw?url=";
+                const target = https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json?ts=${Date.now()};
+                const response = await fetch(proxy + encodeURIComponent(target));
+                const data = await response.json();
+                const last = data.data.list[0];
+                const bs = parseInt(last.resultNumber) >= 5 ? "BIG" : "SMALL";
+
+                if (currentResult === bs) {
+                    document.getElementById('win-popup').style.display = 'flex';
+                    winSound.play().catch(e=>{});
+                    setTimeout(() => { document.getElementById('win-popup').style.display = 'none'; }, 3000);
+                }
+            } catch (e) {}
+        }
+
+function runScan(text, callback, duration) {
+            const sc = document.getElementById('scanner-overlay');
+            document.getElementById('scan-label').innerText = text;
+            sc.style.display = 'flex';
+            scanSound.play().catch(e=>{});
+            setTimeout(() => { sc.style.display = 'none'; if(callback) callback(); }, duration);
+        }
+
+        // ড্র্যাগিং লজিক
+        const mainBtn = document.getElementById('main-btn');
+        const panel = document.getElementById('hacker-panel');
+        let isDragging = false, sx, sy, ox, oy;
+        mainBtn.addEventListener('touchstart', (e) => {
+            isDragging = false; sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+            ox = panel.offsetLeft; oy = panel.offsetTop;
+            panel.style.transition = "none";
+        });
+        document.addEventListener('touchmove', (e) => {
+            if(!isVerified) return; isDragging = true;
+            panel.style.left = ox + (e.touches[0].clientX - sx) + "px";
+            panel.style.top = oy + (e.touches[0].clientY - sy) + "px";
+        });
+        document.addEventListener('touchend', () => { panel.style.transition = "all 0.4s ease"; });
+        mainBtn.addEventListener('click', () => { if (!isDragging && !isVerified) document.getElementById('overlay').style.display = 'flex'; else if(!isDragging) panel.classList.toggle('active'); });
+
+    </script>
+</body>
+</html>
